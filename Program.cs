@@ -10,10 +10,7 @@
     Console.WriteLine("6. Visa filmer");
     Console.WriteLine("7. Lägg till film");
     Console.WriteLine("8. Lägg till kassett");
-    Console.WriteLine("9. Gör film gammal");
-    Console.WriteLine("10. Ta bort kassett");
-    Console.WriteLine("11. Ta bort film");
-    Console.WriteLine("12. Visa kassetter");
+    Console.WriteLine("9. Ta bort film");
     Console.WriteLine("0. Avsluta");
 
     int choice = menu.ReadNumber("Välj: ");
@@ -36,10 +33,7 @@
             case 6: menu.ShowMovies(); break;
             case 7: menu.AddMovie(); break;
             case 8: menu.AddCassette(); break;
-            case 9: menu.MakeMovieOld(); break;
-            case 10: menu.RemoveCassette(); break;
-            case 11: menu.RemoveMovie(); break;
-            case 12: menu.ShowCassettes(); break;
+            case 9: menu.RemoveMovie(); break;
             default: Console.WriteLine("Det valet finns inte."); break;
         }
     }
