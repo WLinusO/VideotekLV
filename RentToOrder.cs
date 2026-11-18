@@ -4,5 +4,5 @@ public class RentToOrder
     public int PysicalOrderId { get; set; }
     public DateOnly ExpectedReturnDate { get; set; }
     public DateOnly? ActualReturnDate { get; set; }
-    public decimal Price { get; set; }
+    public int Price { get; set; }
 }
