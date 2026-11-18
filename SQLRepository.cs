@@ -3,13 +3,16 @@ using Dapper;
 
 public static class SQL_Queries
 {
-    public static Customer GetCustomer()
+    public static Customer GetCustomer(int id)
     {
+        using var db = Database.Create();
+        var customer = db.QueryFirst<Customer>(
+           "SELECT * FROM Customer WHERE Id = @Id",
+            new { Id = id }
+        );
 
 
-
-
-        return new();
+        return customer;
 
     }
 
