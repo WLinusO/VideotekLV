@@ -1,8 +1,8 @@
-class RentToOrder
+public class RentToOrder
 {
-    int OrderId { get; set; }
-    int PysicalOrderId { get; set; }
-    DateOnly ExpectedReturnDate { get; set; }
-    DateOnly? ActualReturnDate { get; set; }
-    decimal Price { get; set; }
+    public int OrderId { get; set; }
+    public int PysicalOrderId { get; set; }
+    public DateOnly ExpectedReturnDate { get; set; }
+    public DateOnly? ActualReturnDate { get; set; }
+    public decimal Price { get; set; }
 }

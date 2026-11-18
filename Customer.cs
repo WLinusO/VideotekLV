@@ -1,8 +1,8 @@
-class Customer
+public class Customer
 {
-    int Id { get; set; }
-    string Name { get; set; }
-    string Adress { get; set; }
-    string Phone { get; set; }
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public string Adress { get; set; }
+    public string PhoneNumber { get; set; }
 
 }
