@@ -24,6 +24,8 @@ public static class SQL_Queries
         return customers;
     }
 
+    
+
 }
 
 
