@@ -36,6 +36,26 @@ public static class SQL_Queries
         return isValid;
     }
 
+    public static bool BarcodeIsValid(string cassetteBarcode)
+    {
+        bool isValid = false;
+
+        using var db = Database.Create();
+        isValid = db.ExecuteScalar<bool>( "SELECT EXISTS (SELECT 1 FROM PhysicalCopy WHERE Barcode = @CassetteBarcode)",
+        new { CassetteBarcode = cassetteBarcode  });
+  
+        return isValid;
+    }
+    
+    public static Movies GetMovieInfoFromBarcode(string cassetteBarcode)
+    {
+        using var db = Database.Create();
+        Movies movie = db.Query<Movies>(
+        "SELECT Movies.Name, Movies.ReleaseDate, Movies.RentPrice, Movies.IsNew, Movies.id " +
+        "FROM Movies JOIN PhysicalCopy ON Movies.id = PhysicalCopy.MovieId " +
+        "WHERE PhysicalCopy.Barcode = @barcode", new { barcode = "VT-100001" }).FirstOrDefault();
+        return movie;
+    }
 
 
 }

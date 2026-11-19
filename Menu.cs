@@ -1,3 +1,5 @@
+using System.Reflection;
+
 public static class menu
 {
 
@@ -15,12 +17,8 @@ public static class menu
     public static void RentMovie()
     {
         
+        OrderService oS = new();
         
-        // NY ORDER
-        Order order = new();
-        //
-        // NY RentToOrder
-        RentToOrder rentToOrder = new();
 
         int customerId;
         
@@ -28,6 +26,7 @@ public static class menu
 
         while(IDwentThrough == false)
         {
+        Console.Clear();    
         Console.WriteLine("Ange Kund ID: ");
         try
         {
@@ -38,11 +37,11 @@ public static class menu
             if(IDwentThrough == true)
                 {
                     
-                    order.CustomerId = customerId;
-                    Console.WriteLine("IdWentThrough är nu true (1)");
+                    oS.setCustomerId(customerId);
+
+                    Console.WriteLine("IdWentThrough är nu true (1) // Debug Meddelande");
                     
                 }
-            Console.WriteLine("IdWentThrough är nu true (2)");
 
         }
         catch
@@ -52,8 +51,51 @@ public static class menu
         }
 
         }
+
+        bool ScanningDone = false;
         
-        Console.WriteLine("IdWentThrough är nu true (3)");
+
+        while(ScanningDone == false)
+        {
+            
+            bool BarcodeIsValid = false;
+            Console.WriteLine("Ange Kassett Streckkod: ");
+
+            try
+            {
+                
+                string cassetteBarcode = Console.ReadLine();
+
+                if(!cassetteBarcode.Contains("VT")) throw new Exception();
+
+                BarcodeIsValid = SQL_Queries.BarcodeIsValid(cassetteBarcode);
+
+                Movies film = SQL_Queries.GetMovieInfoFromBarcode(cassetteBarcode);
+                
+
+
+                if(BarcodeIsValid == true)
+                {
+               
+
+                    Console.WriteLine($"Filmen '{film.Name}' har blivit tillagd");
+                    oS.AddMovieToRTO(cassetteBarcode);
+                }
+                else if(!BarcodeIsValid)
+                {
+                    Console.WriteLine("Filmen fanns inte");
+                }
+               
+
+            }
+            catch(Exception)
+            {   
+                Console.WriteLine("Detta är ett fel meddelande");
+            }
+            
+        }
+        
+       
 
          
     }
