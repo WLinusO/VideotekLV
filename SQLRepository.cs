@@ -24,7 +24,19 @@ public static class SQL_Queries
         return customers;
     }
 
-    
+    public static bool isIdValid(int customerID)
+    {
+        bool isValid = false;
+
+        using var db = Database.Create();
+        isValid = db.ExecuteScalar<bool>( "SELECT EXISTS (SELECT 1 FROM Customer WHERE id = @CustomerId)",
+         new { CustomerId = customerID });
+        
+
+        return isValid;
+    }
+
+
 
 }
 

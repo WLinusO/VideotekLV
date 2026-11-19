@@ -14,25 +14,46 @@ public static class menu
 
     public static void RentMovie()
     {
-        Console.WriteLine("Enter Customer ID: ");
         
-        int id;
         
-        bool wentThrough = false;
+        // NY ORDER
+        Order order = new();
+        //
+        // NY RentToOrder
+        RentToOrder rentToOrder = new();
 
-        while(wentThrough == false)
+        int customerId;
+        
+        bool IDwentThrough = false;
+
+        while(IDwentThrough == false)
         {
+        Console.WriteLine("Ange Kund ID: ");
         try
         {
-            id = int.Parse(Console.ReadLine());
-            wentThrough = true;
+            customerId = int.Parse(Console.ReadLine());
+            
+            IDwentThrough = SQL_Queries.isIdValid(customerId);
+
+            if(IDwentThrough == true)
+                {
+                    
+                    order.CustomerId = customerId;
+                    Console.WriteLine("IdWentThrough är nu true (1)");
+                    
+                }
+            Console.WriteLine("IdWentThrough är nu true (2)");
+
         }
         catch
         {
             Console.WriteLine("Detta är ett fel meddelande");
-            
+                
         }
+
         }
+        
+        Console.WriteLine("IdWentThrough är nu true (3)");
 
          
     }
