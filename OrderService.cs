@@ -23,8 +23,26 @@ public class OrderService
     }
     public void showCurrentPhysicalCopiesScanned()
     {
-
+        Console.Clear();
+        //SKRIVER UT ALLA INSCANNADE PHYSICAL COPIES
         
+        foreach(var scan in rentToOrders)
+        {
+            PhysicalCopy physicalCopy = SQL_Queries.GetPhysicalCopyInfoFromID(scan.PhysicalCassetteId);
+            Movies movie = SQL_Queries.GetMovieInfoFromBarcode(physicalCopy.Barcode);
+
+            Console.WriteLine($"{movie.Name} - {movie.RentPrice} kr");
+        }
         
     }
+
+    public void FinishOrder()
+    {
+        //Skapa En Ny Order i databasen
+        //Skapa RentToOrder i databasen
+
+    }
+
+    
 }
+

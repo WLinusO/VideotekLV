@@ -19,9 +19,11 @@ public static class menu
         
         OrderService oS = new();
         
-        while(Console.ReadLine() != "0")
+        string input = "";
+
+        while(input != "0")
         {
-        int customerId;
+        
         
         bool IDwentThrough = false;
 
@@ -33,16 +35,18 @@ public static class menu
         Console.WriteLine("Ange Kund ID: ");
         try
         {
-            customerId = int.Parse(Console.ReadLine());
-            
+            input = Console.ReadLine();
+            if (input == "0") return;
+
+            int customerId = int.Parse(input);
             IDwentThrough = SQL_Queries.isIdValid(customerId);
 
             if(IDwentThrough == true)
                 {
                     
                     oS.setCustomerId(customerId);
-
-                    Console.WriteLine("IdWentThrough är nu true (1) // Debug Meddelande");
+                    Customer customer = SQL_Queries.GetCustomer(customerId);
+                    Console.WriteLine($"Kund id giltlig: {customer.Name} - {customer.PhoneNumber}");
                     
                 }
 
@@ -54,11 +58,11 @@ public static class menu
         }
 
         }
-
-     
+        input = "";
+        string cassetteBarcode;
         
         // "SCANNA" IN FILMER MED STRECKKOD
-        while(Console.ReadLine() != "1")
+        while(input != "1")
         {
             
             bool BarcodeIsValid;
@@ -69,10 +73,12 @@ public static class menu
             try
             {
                 
-                string cassetteBarcode = Console.ReadLine();
+                input = Console.ReadLine();
+                if (input == "0") return;
+                cassetteBarcode = input;
 
                 // ALLA STRECKKODER BÖRJAR MED "VT-"
-                if(!cassetteBarcode.Contains("VT-")) throw new Exception();
+                if(!cassetteBarcode.Contains("VT-")) throw new InvalidDataException();
 
 
                 
@@ -93,26 +99,37 @@ public static class menu
                
 
             }
-            catch(Exception)
+            catch(InvalidDataException)
             {   
-                Console.WriteLine("Något gick fel, scanna streckkoden igen");
+                Console.WriteLine("Inkorrekt streckkods format");
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine("Något gick fel");
+                Console.WriteLine(ex.StackTrace);   
             }
             
         }
-
+        input = "";
         //VISAR TOTALA ORDERN
-        while(Console.ReadLine() != "1")
+        while(input != "1")
         {
-            Console.WriteLine("1. Färdigt scannat");
+            Console.WriteLine("1. Fortsätt till betalning");
             Console.WriteLine("0. Avbryt");
             Console.WriteLine("--Order total--");
 
             //Skriv ut alla in scannade filmer
 
-            
+            oS.showCurrentPhysicalCopiesScanned();
 
+
+            Console.WriteLine("Ange val: ");
+            if (input == "0") return;
+            input = Console.ReadLine();
 
         }
+        input = "";
+        
         
        
         }

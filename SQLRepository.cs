@@ -61,12 +61,23 @@ public static class SQL_Queries
     {
         using var db = Database.Create();
 
-        PhysicalCopy physicalCopy = db.Query<PhysicalCopy>("Select PhysicalCopy.Id, PhysicalCopy.MovieId, PhysicalCopy.Barcode" +
-        "From PhysicalCopy" +
+        PhysicalCopy physicalCopy = db.Query<PhysicalCopy>("Select PhysicalCopy.Id, PhysicalCopy.MovieId, PhysicalCopy.Barcode " +
+        "From PhysicalCopy " +
         "where PhysicalCopy.Barcode = @barcode", new {barcode = cassetteBarcode}).FirstOrDefault();
 
         return physicalCopy;
         
+    }
+
+    public static PhysicalCopy GetPhysicalCopyInfoFromID(int id)
+    {
+        using var db = Database.Create();
+
+        PhysicalCopy physicalCopy = db.Query<PhysicalCopy>("Select PhysicalCopy.Id, PhysicalCopy.MovieId, PhysicalCopy.Barcode " +
+        "From PhysicalCopy " +
+        "where PhysicalCopy.Id = @Id", new {Id = id}).FirstOrDefault();
+
+        return physicalCopy;
     }
 
 
