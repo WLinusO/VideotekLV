@@ -19,14 +19,17 @@ public static class menu
         
         OrderService oS = new();
         
-
+        while(Console.ReadLine() != "0")
+        {
         int customerId;
         
         bool IDwentThrough = false;
 
+        //CHECKNING AV KUND ID
         while(IDwentThrough == false)
         {
-        Console.Clear();    
+        Console.Clear();
+        Console.WriteLine("0. Avbryt");    
         Console.WriteLine("Ange Kund ID: ");
         try
         {
@@ -52,13 +55,15 @@ public static class menu
 
         }
 
-        bool ScanningDone = false;
+     
         
-
-        while(ScanningDone == false)
+        // "SCANNA" IN FILMER MED STRECKKOD
+        while(Console.ReadLine() != "1")
         {
             
-            bool BarcodeIsValid = false;
+            bool BarcodeIsValid;
+            Console.WriteLine("1. Färdigt scannat");
+            Console.WriteLine("0. Avbryt");
             Console.WriteLine("Ange Kassett Streckkod: ");
 
             try
@@ -66,37 +71,51 @@ public static class menu
                 
                 string cassetteBarcode = Console.ReadLine();
 
-                if(!cassetteBarcode.Contains("VT")) throw new Exception();
+                // ALLA STRECKKODER BÖRJAR MED "VT-"
+                if(!cassetteBarcode.Contains("VT-")) throw new Exception();
 
-                BarcodeIsValid = SQL_Queries.BarcodeIsValid(cassetteBarcode);
 
-                Movies film = SQL_Queries.GetMovieInfoFromBarcode(cassetteBarcode);
                 
-
-
-                if(BarcodeIsValid == true)
+                BarcodeIsValid = SQL_Queries.BarcodeIsValid(cassetteBarcode);
+                
+                if(!BarcodeIsValid)
                 {
-               
-
-                    Console.WriteLine($"Filmen '{film.Name}' har blivit tillagd");
-                    oS.AddMovieToRTO(cassetteBarcode);
+                    Console.WriteLine("Ogiltlig streckod");
                 }
-                else if(!BarcodeIsValid)
+                else if(BarcodeIsValid)
                 {
-                    Console.WriteLine("Filmen fanns inte");
+                       
+                    Movies film = SQL_Queries.GetMovieInfoFromBarcode(cassetteBarcode);
+                    Console.WriteLine($"Filmen '{film.Name}' har blivit tillagd");
+                    
+                    oS.AddPhysicalCopyToRTO(cassetteBarcode);
                 }
                
 
             }
             catch(Exception)
             {   
-                Console.WriteLine("Detta är ett fel meddelande");
+                Console.WriteLine("Något gick fel, scanna streckkoden igen");
             }
             
         }
+
+        //VISAR TOTALA ORDERN
+        while(Console.ReadLine() != "1")
+        {
+            Console.WriteLine("1. Färdigt scannat");
+            Console.WriteLine("0. Avbryt");
+            Console.WriteLine("--Order total--");
+
+            //Skriv ut alla in scannade filmer
+
+            
+
+
+        }
         
        
-
+        }
          
     }
 

@@ -53,8 +53,20 @@ public static class SQL_Queries
         Movies movie = db.Query<Movies>(
         "SELECT Movies.Name, Movies.ReleaseDate, Movies.RentPrice, Movies.IsNew, Movies.id " +
         "FROM Movies JOIN PhysicalCopy ON Movies.id = PhysicalCopy.MovieId " +
-        "WHERE PhysicalCopy.Barcode = @barcode", new { barcode = "VT-100001" }).FirstOrDefault();
+        "WHERE PhysicalCopy.Barcode = @barcode", new { barcode = cassetteBarcode }).FirstOrDefault();
         return movie;
+    }
+
+    public static PhysicalCopy GetPhysicalCopyInfoFromBarcode(string cassetteBarcode)
+    {
+        using var db = Database.Create();
+
+        PhysicalCopy physicalCopy = db.Query<PhysicalCopy>("Select PhysicalCopy.Id, PhysicalCopy.MovieId, PhysicalCopy.Barcode" +
+        "From PhysicalCopy" +
+        "where PhysicalCopy.Barcode = @barcode", new {barcode = cassetteBarcode}).FirstOrDefault();
+
+        return physicalCopy;
+        
     }
 
 
