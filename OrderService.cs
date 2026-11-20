@@ -1,3 +1,5 @@
+using System.Data.Common;
+
 public class OrderService
 {
     Order order = new();
@@ -10,7 +12,7 @@ public class OrderService
         order.CustomerId = cId;
     }
 
-    //Add movie(PhysicalCopy) to rent to order
+    //Add PhysicalCopy to rent to order
     public void AddPhysicalCopyToRTO(string casseteBC)
     {
         RentToOrder rentToOrder = new();
@@ -23,7 +25,7 @@ public class OrderService
     }
     public void showCurrentPhysicalCopiesScanned()
     {
-        Console.Clear();
+        
         //SKRIVER UT ALLA INSCANNADE PHYSICAL COPIES
         
         foreach(var scan in rentToOrders)
@@ -38,8 +40,51 @@ public class OrderService
 
     public void FinishOrder()
     {
+        
+        AddDataToOrder();
+
         //Skapa En Ny Order i databasen
+        order.Id = SQL_Queries.CreateOrderInDB(order);
+        if (order.Id == 0) throw new Exception("Order skapades inte");
         //Skapa RentToOrder i databasen
+
+        foreach(RentToOrder rto in rentToOrders)
+        {
+            SQL_Queries.CreateRentToOrderInDB(rto, order);
+        }
+
+    }
+
+    private void AddDataToOrder()
+    {
+        order.RentDate = DateOnly.FromDateTime(DateTime.Now);
+        order.ReturnByDate = DateOnly.FromDateTime(DateTime.Now.AddDays(7));
+        
+        int TotalPrice = CalculateTotalPrice();
+        
+        order.TotalPrice = TotalPrice;
+
+    }
+
+    public void PrintReceipt()
+    {
+        
+        Console.WriteLine("--Kvitto--");
+
+        showCurrentPhysicalCopiesScanned();
+
+        Console.WriteLine("Total Pris: " + CalculateTotalPrice());
+        Console.WriteLine("Sista inlämningsdag: " + order.RentDate);
+    }
+
+    private int CalculateTotalPrice()
+    {
+        int TotalPrice = 0;
+        foreach(RentToOrder rto in rentToOrders)
+        {
+            TotalPrice += rto.Price;
+        }
+        return TotalPrice;
 
     }
 

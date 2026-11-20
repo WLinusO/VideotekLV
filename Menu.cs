@@ -24,13 +24,13 @@ public static class Menu
         while (input != "0")
         {
 
-
+           Console.Clear();
             bool IDwentThrough = false;
 
             //CHECKNING AV KUND ID
             while (IDwentThrough == false)
             {
-                Console.Clear();
+                
                 Console.WriteLine("0. Avbryt");
                 Console.WriteLine("Ange Kund ID: ");
                 try
@@ -58,6 +58,7 @@ public static class Menu
                 }
 
             }
+            
             input = "";
             string cassetteBarcode;
 
@@ -101,20 +102,22 @@ public static class Menu
                 }
                 catch (InvalidDataException)
                 {
-                    Console.WriteLine("Inkorrekt streckkods format");
+                    Console.WriteLine("Inkorrekt streckkods format. Scanna igen");
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine("Något gick fel");
+                    Console.WriteLine("Något gick fel. Scanna igen");
                     Console.WriteLine(ex.StackTrace);
                 }
 
             }
+            
             input = "";
             //VISAR TOTALA ORDERN
             while (input != "1")
             {
-                Console.WriteLine("1. Fortsätt till betalning");
+                Console.Clear();
+                Console.WriteLine("1. Slut gör order");
                 Console.WriteLine("0. Avbryt");
                 Console.WriteLine("--Order total--");
 
@@ -128,7 +131,25 @@ public static class Menu
                 input = Console.ReadLine();
 
             }
+            // FÄRDIG GÖR ORDER
             input = "";
+            while (input != "1")
+            {
+                
+                Console.WriteLine("1. Konfirmera");
+                Console.WriteLine("0. Avbryt");
+                Console.WriteLine("Är du säker?: ");
+                input = Console.ReadLine();
+
+                if(input == "1")
+                {
+                    oS.FinishOrder();
+                    Console.WriteLine("Order färdig");
+                    oS.PrintReceipt();
+                }
+                
+
+            }
 
 
 

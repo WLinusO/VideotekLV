@@ -96,6 +96,30 @@ public static class SQL_Queries
         return physicalCopy;
     }
 
+    public static int CreateOrderInDB(Order order)
+    {
+    using var db = Database.Create();
+
+    var newId = db.ExecuteScalar<int>(
+        "INSERT INTO `Order` (RentDate, ReturnByDate, TotalPrice, CustomerId) " +
+        "VALUES (@RentDate, @ReturnByDate, @TotalPrice, @CustomerId); " +
+        "SELECT LAST_INSERT_ID();",
+        new { order.RentDate, order.ReturnByDate, order.TotalPrice, order.CustomerId });
+
+    return newId;
+    }
+
+    public static void CreateRentToOrderInDB(RentToOrder rto, Order order)
+    {
+        using var db = Database.Create();
+
+
+        db.Execute(
+            "insert into RentToOrder(OrderId, PhysicalCopyId, ExpectedReturnDate, Price )"+
+            "values(@OrderId, @PhysicalCopyId, @ExpectedReturnDate, @Price)"
+            , new{OrderId = order.Id, PhysicalCopyId = rto.PhysicalCassetteId, ExpectedReturnDate = rto.ExpectedReturnDate, Price = rto.Price});
+    }
+
 
 }
 
