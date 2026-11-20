@@ -1,6 +1,6 @@
 using System.Reflection;
 
-public static class menu
+public static class Menu
 {
 
     public static int ReadNumber(string UIText)
@@ -10,146 +10,146 @@ public static class menu
         int val;
         return val = int.Parse(Console.ReadLine());
 
-     
+
     }
 
 
     public static void RentMovie()
     {
-        
+
         OrderService oS = new();
-        
+
         string input = "";
 
-        while(input != "0")
+        while (input != "0")
         {
-        
-        
-        bool IDwentThrough = false;
 
-        //CHECKNING AV KUND ID
-        while(IDwentThrough == false)
-        {
-        Console.Clear();
-        Console.WriteLine("0. Avbryt");    
-        Console.WriteLine("Ange Kund ID: ");
-        try
-        {
-            input = Console.ReadLine();
-            if (input == "0") return;
 
-            int customerId = int.Parse(input);
-            IDwentThrough = SQL_Queries.isIdValid(customerId);
+            bool IDwentThrough = false;
 
-            if(IDwentThrough == true)
+            //CHECKNING AV KUND ID
+            while (IDwentThrough == false)
+            {
+                Console.Clear();
+                Console.WriteLine("0. Avbryt");
+                Console.WriteLine("Ange Kund ID: ");
+                try
                 {
-                    
-                    oS.setCustomerId(customerId);
-                    Customer customer = SQL_Queries.GetCustomer(customerId);
-                    Console.WriteLine($"Kund id giltlig: {customer.Name} - {customer.PhoneNumber}");
-                    
+                    input = Console.ReadLine();
+                    if (input == "0") return;
+
+                    int customerId = int.Parse(input);
+                    IDwentThrough = SQL_Queries.isIdValid(customerId);
+
+                    if (IDwentThrough == true)
+                    {
+
+                        oS.setCustomerId(customerId);
+                        Customer customer = SQL_Queries.GetCustomer(customerId);
+                        Console.WriteLine($"Kund id giltlig: {customer.Name} - {customer.PhoneNumber}");
+
+                    }
+
+                }
+                catch
+                {
+                    Console.WriteLine("Detta är ett fel meddelande");
+
                 }
 
-        }
-        catch
-        {
-            Console.WriteLine("Detta är ett fel meddelande");
-                
-        }
+            }
+            input = "";
+            string cassetteBarcode;
 
-        }
-        input = "";
-        string cassetteBarcode;
-        
-        // "SCANNA" IN FILMER MED STRECKKOD
-        while(input != "1")
-        {
-            
-            bool BarcodeIsValid;
-            Console.WriteLine("1. Färdigt scannat");
-            Console.WriteLine("0. Avbryt");
-            Console.WriteLine("Ange Kassett Streckkod: ");
-
-            try
+            // "SCANNA" IN FILMER MED STRECKKOD
+            while (input != "1")
             {
-                
-                input = Console.ReadLine();
+
+                bool BarcodeIsValid;
+                Console.WriteLine("1. Färdigt scannat");
+                Console.WriteLine("0. Avbryt");
+                Console.WriteLine("Ange Kassett Streckkod: ");
+
+                try
+                {
+
+                    input = Console.ReadLine();
+                    if (input == "0") return;
+                    cassetteBarcode = input;
+
+                    // ALLA STRECKKODER BÖRJAR MED "VT-"
+                    if (!cassetteBarcode.Contains("VT-")) throw new InvalidDataException();
+
+
+
+                    BarcodeIsValid = SQL_Queries.BarcodeIsValid(cassetteBarcode);
+
+                    if (!BarcodeIsValid)
+                    {
+                        Console.WriteLine("Ogiltlig streckod");
+                    }
+                    else if (BarcodeIsValid)
+                    {
+
+                        Movies film = SQL_Queries.GetMovieInfoFromBarcode(cassetteBarcode);
+                        Console.WriteLine($"Filmen '{film.Name}' har blivit tillagd");
+
+                        oS.AddPhysicalCopyToRTO(cassetteBarcode);
+                    }
+
+
+                }
+                catch (InvalidDataException)
+                {
+                    Console.WriteLine("Inkorrekt streckkods format");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Något gick fel");
+                    Console.WriteLine(ex.StackTrace);
+                }
+
+            }
+            input = "";
+            //VISAR TOTALA ORDERN
+            while (input != "1")
+            {
+                Console.WriteLine("1. Fortsätt till betalning");
+                Console.WriteLine("0. Avbryt");
+                Console.WriteLine("--Order total--");
+
+                //Skriv ut alla in scannade filmer
+
+                oS.showCurrentPhysicalCopiesScanned();
+
+
+                Console.WriteLine("Ange val: ");
                 if (input == "0") return;
-                cassetteBarcode = input;
-
-                // ALLA STRECKKODER BÖRJAR MED "VT-"
-                if(!cassetteBarcode.Contains("VT-")) throw new InvalidDataException();
-
-
-                
-                BarcodeIsValid = SQL_Queries.BarcodeIsValid(cassetteBarcode);
-                
-                if(!BarcodeIsValid)
-                {
-                    Console.WriteLine("Ogiltlig streckod");
-                }
-                else if(BarcodeIsValid)
-                {
-                       
-                    Movies film = SQL_Queries.GetMovieInfoFromBarcode(cassetteBarcode);
-                    Console.WriteLine($"Filmen '{film.Name}' har blivit tillagd");
-                    
-                    oS.AddPhysicalCopyToRTO(cassetteBarcode);
-                }
-               
+                input = Console.ReadLine();
 
             }
-            catch(InvalidDataException)
-            {   
-                Console.WriteLine("Inkorrekt streckkods format");
-            }
-            catch(Exception ex)
-            {
-                Console.WriteLine("Något gick fel");
-                Console.WriteLine(ex.StackTrace);   
-            }
-            
-        }
-        input = "";
-        //VISAR TOTALA ORDERN
-        while(input != "1")
-        {
-            Console.WriteLine("1. Fortsätt till betalning");
-            Console.WriteLine("0. Avbryt");
-            Console.WriteLine("--Order total--");
-
-            //Skriv ut alla in scannade filmer
-
-            oS.showCurrentPhysicalCopiesScanned();
+            input = "";
 
 
-            Console.WriteLine("Ange val: ");
-            if (input == "0") return;
-            input = Console.ReadLine();
 
         }
-        input = "";
-        
-        
-       
-        }
-         
+
     }
 
     public static void ReturnMovie()
-    {}
+    { }
     public static void ShowLateMovies()
-    {}
+    { }
     public static void ShowCustomers()
-    {}
+    { }
     public static void AddCustomer()
-    {}
+    { }
     public static void ShowMovies()
-    {}
+    { }
     public static void AddMovie()
-    {}
+    { }
     public static void AddCassette()
-    {}
+    { }
     public static void RemoveMovie()
-    {}
+    { }
 }
