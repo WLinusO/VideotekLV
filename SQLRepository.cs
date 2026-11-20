@@ -16,6 +16,22 @@ public static class SQL_Queries
 
     }
 
+    public static int AddCustomer(Customer customer)
+    {
+        using var db = Database.Create();
+
+        int newId = db.ExecuteScalar<int>(
+            "INSERT INTO Customer (Name, Address, PhoneNumber) " +
+
+            "VALUES (@Name, @Address, @PhoneNumber); " +
+
+            "SELECT LAST_INSERT_ID();", customer
+
+
+        );
+        return newId;
+    }
+
 
     public static List<Customer> GetAllCustomers()
     {
@@ -29,9 +45,9 @@ public static class SQL_Queries
         bool isValid = false;
 
         using var db = Database.Create();
-        isValid = db.ExecuteScalar<bool>( "SELECT EXISTS (SELECT 1 FROM Customer WHERE id = @CustomerId)",
+        isValid = db.ExecuteScalar<bool>("SELECT EXISTS (SELECT 1 FROM Customer WHERE id = @CustomerId)",
          new { CustomerId = customerID });
-        
+
 
         return isValid;
     }
@@ -41,12 +57,12 @@ public static class SQL_Queries
         bool isValid = false;
 
         using var db = Database.Create();
-        isValid = db.ExecuteScalar<bool>( "SELECT EXISTS (SELECT 1 FROM PhysicalCopy WHERE Barcode = @CassetteBarcode)",
-        new { CassetteBarcode = cassetteBarcode  });
-  
+        isValid = db.ExecuteScalar<bool>("SELECT EXISTS (SELECT 1 FROM PhysicalCopy WHERE Barcode = @CassetteBarcode)",
+        new { CassetteBarcode = cassetteBarcode });
+
         return isValid;
     }
-    
+
     public static Movies GetMovieInfoFromBarcode(string cassetteBarcode)
     {
         using var db = Database.Create();
@@ -63,10 +79,10 @@ public static class SQL_Queries
 
         PhysicalCopy physicalCopy = db.Query<PhysicalCopy>("Select PhysicalCopy.Id, PhysicalCopy.MovieId, PhysicalCopy.Barcode " +
         "From PhysicalCopy " +
-        "where PhysicalCopy.Barcode = @barcode", new {barcode = cassetteBarcode}).FirstOrDefault();
+        "where PhysicalCopy.Barcode = @barcode", new { barcode = cassetteBarcode }).FirstOrDefault();
 
         return physicalCopy;
-        
+
     }
 
     public static PhysicalCopy GetPhysicalCopyInfoFromID(int id)
@@ -75,7 +91,7 @@ public static class SQL_Queries
 
         PhysicalCopy physicalCopy = db.Query<PhysicalCopy>("Select PhysicalCopy.Id, PhysicalCopy.MovieId, PhysicalCopy.Barcode " +
         "From PhysicalCopy " +
-        "where PhysicalCopy.Id = @Id", new {Id = id}).FirstOrDefault();
+        "where PhysicalCopy.Id = @Id", new { Id = id }).FirstOrDefault();
 
         return physicalCopy;
     }
