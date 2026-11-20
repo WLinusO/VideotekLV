@@ -141,7 +141,16 @@ public static class Menu
     public static void ShowLateMovies()
     { }
     public static void ShowCustomers()
-    { }
+    {
+        Console.Clear();
+        Console.WriteLine("---- Kunder ----");
+
+        List<Customer> customers = SQL_Queries.GetAllCustomers();
+        foreach (var customer in customers)
+        {
+            Console.WriteLine($" {customer.Id} - {customer.Name} - {customer.Address} - {customer.PhoneNumber}");
+        }
+    }
     public static void AddCustomer()
     {
         Console.Clear();
