@@ -13,7 +13,7 @@
     Console.WriteLine("9. Ta bort film");
     Console.WriteLine("0. Avsluta");
 
-    int choice = menu.ReadNumber("Välj: ");
+    int choice = Menu.ReadNumber("Välj: ");
 
     if (choice == 0)
     {
@@ -25,15 +25,15 @@
     {
         switch (choice)
         {
-            case 1: menu.RentMovie(); break;
-            case 2: menu.ReturnMovie(); break;
-            case 3: menu.ShowLateMovies(); break;
-            case 4: menu.ShowCustomers(); break;
-            case 5: menu.AddCustomer(); break;
-            case 6: menu.ShowMovies(); break;
-            case 7: menu.AddMovie(); break;
-            case 8: menu.AddCassette(); break;
-            case 9: menu.RemoveMovie(); break;
+            case 1: Menu.RentMovie(); break;
+            case 2: Menu.ReturnMovie(); break;
+            case 3: Menu.ShowLateMovies(); break;
+            case 4: Menu.ShowCustomers(); break;
+            case 5: Menu.AddCustomer(); break;
+            case 6: Menu.ShowMovies(); break;
+            case 7: Menu.AddMovie(); break;
+            case 8: Menu.AddCassette(); break;
+            case 9: Menu.RemoveMovie(); break;
             default: Console.WriteLine("Det valet finns inte."); break;
         }
     }
