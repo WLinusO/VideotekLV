@@ -143,7 +143,25 @@ public static class Menu
     public static void ShowCustomers()
     { }
     public static void AddCustomer()
-    { }
+    {
+        Console.Clear();
+        Console.WriteLine("---- Lägg till kund ----");
+
+        Console.WriteLine("Name: ");
+        string name = Console.ReadLine();
+        Console.WriteLine("Adress: ");
+        string address = Console.ReadLine();
+        Console.WriteLine("Phonenumber: ");
+        string phoneNumber = Console.ReadLine();
+
+        Customer customer = new Customer();
+        customer.Name = name;
+        customer.Address = address;
+        customer.PhoneNumber = phoneNumber;
+        int newId = SQL_Queries.AddCustomer(customer);
+
+        Console.WriteLine($"Kunden {name} har lagts till med ID: {newId}");
+    }
     public static void ShowMovies()
     { }
     public static void AddMovie()
