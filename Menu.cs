@@ -158,9 +158,17 @@ public static class Menu
     }
 
     public static void ReturnMovie()
-    { }
+    {
+        
+
+
+    }
     public static void ShowLateMovies()
-    { }
+    { 
+
+        
+
+    }
     public static void ShowCustomers()
     {
         Console.Clear();
@@ -191,9 +199,14 @@ public static class Menu
         int newId = SQL_Queries.AddCustomer(customer);
 
         Console.WriteLine($"Kunden {name} har lagts till med ID: {newId}");
+        
     }
     public static void ShowMovies()
-    { }
+    {
+        
+
+
+    }
     public static void AddMovie()
     { }
     public static void AddCassette()
