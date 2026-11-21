@@ -3,7 +3,7 @@ using System.Data.Common;
 public class OrderService
 {
     Order order = new();
-    
+
 
     public readonly List<RentToOrder> rentToOrders = new();
 
@@ -25,22 +25,22 @@ public class OrderService
     }
     public void showCurrentPhysicalCopiesScanned()
     {
-        
+
         //SKRIVER UT ALLA INSCANNADE PHYSICAL COPIES
-        
-        foreach(var scan in rentToOrders)
+
+        foreach (var scan in rentToOrders)
         {
             PhysicalCopy physicalCopy = SQL_Queries.GetPhysicalCopyInfoFromID(scan.PhysicalCassetteId);
             Movies movie = SQL_Queries.GetMovieInfoFromBarcode(physicalCopy.Barcode);
 
             Console.WriteLine($"{movie.Name} - {movie.RentPrice} kr");
         }
-        
+
     }
 
     public void FinishOrder()
     {
-        
+
         AddDataToOrder();
 
         //Skapa En Ny Order i databasen
@@ -48,7 +48,7 @@ public class OrderService
         if (order.Id == 0) throw new Exception("Order skapades inte");
         //Skapa RentToOrder i databasen
 
-        foreach(RentToOrder rto in rentToOrders)
+        foreach (RentToOrder rto in rentToOrders)
         {
             SQL_Queries.CreateRentToOrderInDB(rto, order);
         }
@@ -59,16 +59,16 @@ public class OrderService
     {
         order.RentDate = DateOnly.FromDateTime(DateTime.Now);
         order.ReturnByDate = DateOnly.FromDateTime(DateTime.Now.AddDays(7));
-        
+
         int TotalPrice = CalculateTotalPrice();
-        
+
         order.TotalPrice = TotalPrice;
 
     }
 
     public void PrintReceipt()
     {
-        
+
         Console.WriteLine("--Kvitto--");
 
         showCurrentPhysicalCopiesScanned();
@@ -80,7 +80,7 @@ public class OrderService
     private int CalculateTotalPrice()
     {
         int TotalPrice = 0;
-        foreach(RentToOrder rto in rentToOrders)
+        foreach (RentToOrder rto in rentToOrders)
         {
             TotalPrice += rto.Price;
         }
@@ -88,6 +88,6 @@ public class OrderService
 
     }
 
-    
+
 }
 

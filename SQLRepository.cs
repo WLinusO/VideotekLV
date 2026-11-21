@@ -162,44 +162,44 @@ public static class SQL_Queries
 
 
     public static List<LateMovie> GetLateMovies()
-{
-    using var db = Database.Create();
-    return db.Query<LateMovie>(
-        "SELECT Movies.Name AS MovieName, " +
-        "       RentToOrder.ExpectedReturnDate, " +
-        "       DATEDIFF(CURDATE(), RentToOrder.ExpectedReturnDate) AS DaysLate, " +
-        "       Customer.Name AS CustomerName, " +
-        "       Customer.PhoneNumber " +
-        "FROM RentToOrder " +
-        "JOIN PhysicalCopy ON RentToOrder.PhysicalCopyId = PhysicalCopy.Id " +
-        "JOIN Movies       ON PhysicalCopy.MovieId = Movies.Id " +
-        "JOIN `Order`      ON RentToOrder.OrderId = `Order`.Id " +
-        "JOIN Customer     ON `Order`.CustomerId = Customer.Id " +
-        "WHERE RentToOrder.ActualReturnDate IS NULL " +
-        "  AND RentToOrder.ExpectedReturnDate < CURDATE()"
-    ).ToList();
-}
+    {
+        using var db = Database.Create();
+        return db.Query<LateMovie>(
+            "SELECT Movies.Name AS MovieName, " +
+            "       RentToOrder.ExpectedReturnDate, " +
+            "       DATEDIFF(CURDATE(), RentToOrder.ExpectedReturnDate) AS DaysLate, " +
+            "       Customer.Name AS CustomerName, " +
+            "       Customer.PhoneNumber " +
+            "FROM RentToOrder " +
+            "JOIN PhysicalCopy ON RentToOrder.PhysicalCopyId = PhysicalCopy.Id " +
+            "JOIN Movies       ON PhysicalCopy.MovieId = Movies.Id " +
+            "JOIN `Order`      ON RentToOrder.OrderId = `Order`.Id " +
+            "JOIN Customer     ON `Order`.CustomerId = Customer.Id " +
+            "WHERE RentToOrder.ActualReturnDate IS NULL " +
+            "  AND RentToOrder.ExpectedReturnDate < CURDATE()"
+        ).ToList();
+    }
 
-public static RentToOrder GetActiveRentalFromBarcode(string barcode)
-{
-    using var db = Database.Create();
-    return db.QueryFirstOrDefault<RentToOrder>(
-        "SELECT RentToOrder.OrderId, RentToOrder.PhysicalCopyId AS PhysicalCassetteId, " +
-        "       RentToOrder.ExpectedReturnDate, RentToOrder.Price " +
-        "FROM RentToOrder " +
-        "JOIN PhysicalCopy ON RentToOrder.PhysicalCopyId = PhysicalCopy.Id " +
-        "WHERE PhysicalCopy.Barcode = @Barcode AND RentToOrder.ActualReturnDate IS NULL",
-        new { Barcode = barcode });
-}
+    public static RentToOrder GetActiveRentalFromBarcode(string barcode)
+    {
+        using var db = Database.Create();
+        return db.QueryFirstOrDefault<RentToOrder>(
+            "SELECT RentToOrder.OrderId, RentToOrder.PhysicalCopyId AS PhysicalCassetteId, " +
+            "       RentToOrder.ExpectedReturnDate, RentToOrder.Price " +
+            "FROM RentToOrder " +
+            "JOIN PhysicalCopy ON RentToOrder.PhysicalCopyId = PhysicalCopy.Id " +
+            "WHERE PhysicalCopy.Barcode = @Barcode AND RentToOrder.ActualReturnDate IS NULL",
+            new { Barcode = barcode });
+    }
 
-public static void ReturnRental(RentToOrder rto)
-{
-    using var db = Database.Create();
-    db.Execute(
-        "UPDATE RentToOrder SET ActualReturnDate = CURDATE() " +
-        "WHERE OrderId = @OrderId AND PhysicalCopyId = @PhysicalCopyId AND ActualReturnDate IS NULL",
-        new { rto.OrderId, PhysicalCopyId = rto.PhysicalCassetteId });
-}
+    public static void ReturnRental(RentToOrder rto)
+    {
+        using var db = Database.Create();
+        db.Execute(
+            "UPDATE RentToOrder SET ActualReturnDate = CURDATE() " +
+            "WHERE OrderId = @OrderId AND PhysicalCopyId = @PhysicalCopyId AND ActualReturnDate IS NULL",
+            new { rto.OrderId, PhysicalCopyId = rto.PhysicalCassetteId });
+    }
 
 
 }
