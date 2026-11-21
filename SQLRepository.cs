@@ -127,6 +127,39 @@ public static class SQL_Queries
             , new { OrderId = order.Id, PhysicalCopyId = rto.PhysicalCassetteId, ExpectedReturnDate = rto.ExpectedReturnDate, Price = rto.Price });
     }
 
+    public static Movies GetMovie(int movieId)
+    {
+        using var db = Database.Create();
+        return db.QueryFirstOrDefault<Movies>(
+            "SELECT * FROM Movies WHERE id = @Id", new { Id = movieId });
+    }
+
+    // Har någon kassett av filmen någonsin hyrts ut?
+    public static bool MovieHasRentals(int movieId)
+    {
+        using var db = Database.Create();
+        return db.ExecuteScalar<bool>(
+            "SELECT EXISTS (SELECT 1 FROM RentToOrder " +
+            "JOIN PhysicalCopy ON PhysicalCopy.Id = RentToOrder.PhysicalCopyId " +
+            "WHERE PhysicalCopy.MovieId = @MovieId)",
+            new { MovieId = movieId });
+    }
+
+    // Tar bort filmens kassetter och sedan filmen, allt eller inget
+    public static void DeleteMovie(int movieId)
+    {
+        using var db = Database.Create();
+        db.Open();
+        using var transaction = db.BeginTransaction();
+
+        db.Execute("DELETE FROM PhysicalCopy WHERE MovieId = @MovieId",
+            new { MovieId = movieId }, transaction);
+        db.Execute("DELETE FROM Movies WHERE id = @MovieId",
+            new { MovieId = movieId }, transaction);
+
+        transaction.Commit();
+    }
+
 
 
 }
