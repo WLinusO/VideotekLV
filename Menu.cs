@@ -166,7 +166,7 @@ public static class Menu
     public static void ShowLateMovies()
     { 
 
-        
+        DBCheck.ShowAllLateMovies();
 
     }
     public static void ShowCustomers()

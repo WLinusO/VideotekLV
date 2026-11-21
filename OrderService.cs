@@ -74,7 +74,7 @@ public class OrderService
         showCurrentPhysicalCopiesScanned();
 
         Console.WriteLine("Total Pris: " + CalculateTotalPrice());
-        Console.WriteLine("Sista inlämningsdag: " + order.RentDate);
+        Console.WriteLine("Sista inlämningsdag: " + order.ReturnByDate);
     }
 
     private int CalculateTotalPrice()

@@ -120,6 +120,25 @@ public static class SQL_Queries
             , new{OrderId = order.Id, PhysicalCopyId = rto.PhysicalCassetteId, ExpectedReturnDate = rto.ExpectedReturnDate, Price = rto.Price});
     }
 
+    public static List<LateMovie> GetLateMovies()
+{
+    using var db = Database.Create();
+    return db.Query<LateMovie>(
+        "SELECT Movies.Name AS MovieName, " +
+        "       RentToOrder.ExpectedReturnDate, " +
+        "       DATEDIFF(CURDATE(), RentToOrder.ExpectedReturnDate) AS DaysLate, " +
+        "       Customer.Name AS CustomerName, " +
+        "       Customer.PhoneNumber " +
+        "FROM RentToOrder " +
+        "JOIN PhysicalCopy ON RentToOrder.PhysicalCopyId = PhysicalCopy.Id " +
+        "JOIN Movies       ON PhysicalCopy.MovieId = Movies.Id " +
+        "JOIN `Order`      ON RentToOrder.OrderId = `Order`.Id " +
+        "JOIN Customer     ON `Order`.CustomerId = Customer.Id " +
+        "WHERE RentToOrder.ActualReturnDate IS NULL " +
+        "  AND RentToOrder.ExpectedReturnDate < CURDATE()"
+    ).ToList();
+}
+
 
 }
 
