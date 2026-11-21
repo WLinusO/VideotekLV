@@ -24,13 +24,13 @@ public static class Menu
         while (input != "0")
         {
 
-           Console.Clear();
+            Console.Clear();
             bool IDwentThrough = false;
 
             //CHECKNING AV KUND ID
             while (IDwentThrough == false)
             {
-                
+
                 Console.WriteLine("0. Avbryt");
                 Console.WriteLine("Ange Kund ID: ");
                 try
@@ -58,7 +58,7 @@ public static class Menu
                 }
 
             }
-            
+
             input = "";
             string cassetteBarcode;
 
@@ -111,7 +111,7 @@ public static class Menu
                 }
 
             }
-            
+
             input = "";
             //VISAR TOTALA ORDERN
             while (input != "1")
@@ -135,19 +135,19 @@ public static class Menu
             input = "";
             while (input != "1")
             {
-                
+
                 Console.WriteLine("1. Konfirmera");
                 Console.WriteLine("0. Avbryt");
                 Console.WriteLine("Är du säker?: ");
                 input = Console.ReadLine();
 
-                if(input == "1")
+                if (input == "1")
                 {
                     oS.FinishOrder();
                     Console.WriteLine("Order färdig");
                     oS.PrintReceipt();
                 }
-                
+
 
             }
 
@@ -159,14 +159,14 @@ public static class Menu
 
     public static void ReturnMovie()
     {
-        
+
 
 
     }
     public static void ShowLateMovies()
-    { 
+    {
 
-        
+
 
     }
     public static void ShowCustomers()
@@ -199,12 +199,16 @@ public static class Menu
         int newId = SQL_Queries.AddCustomer(customer);
 
         Console.WriteLine($"Kunden {name} har lagts till med ID: {newId}");
-        
+
     }
     public static void ShowMovies()
     {
-        
 
+        List<Movies> movies = SQL_Queries.GetAllMovies();
+        foreach (var movie in movies)
+        {
+            Console.WriteLine($"{movie.Name} - {movie.ReleaseDate} - {movie.RentPrice}");
+        }
 
     }
     public static void AddMovie()
