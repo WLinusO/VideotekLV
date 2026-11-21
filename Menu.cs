@@ -207,7 +207,7 @@ public static class Menu
         List<Movies> movies = SQL_Queries.GetAllMovies();
         foreach (var movie in movies)
         {
-            Console.WriteLine($"{movie.Name} - {movie.ReleaseDate} - {movie.RentPrice}");
+            Console.WriteLine($"{movie.Name} - {movie.ReleaseDate} - {movie.RentPrice} Kr");
         }
 
     }
