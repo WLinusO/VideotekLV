@@ -139,6 +139,27 @@ public static class SQL_Queries
     ).ToList();
 }
 
+public static RentToOrder GetActiveRentalFromBarcode(string barcode)
+{
+    using var db = Database.Create();
+    return db.QueryFirstOrDefault<RentToOrder>(
+        "SELECT RentToOrder.OrderId, RentToOrder.PhysicalCopyId AS PhysicalCassetteId, " +
+        "       RentToOrder.ExpectedReturnDate, RentToOrder.Price " +
+        "FROM RentToOrder " +
+        "JOIN PhysicalCopy ON RentToOrder.PhysicalCopyId = PhysicalCopy.Id " +
+        "WHERE PhysicalCopy.Barcode = @Barcode AND RentToOrder.ActualReturnDate IS NULL",
+        new { Barcode = barcode });
+}
+
+public static void ReturnRental(RentToOrder rto)
+{
+    using var db = Database.Create();
+    db.Execute(
+        "UPDATE RentToOrder SET ActualReturnDate = CURDATE() " +
+        "WHERE OrderId = @OrderId AND PhysicalCopyId = @PhysicalCopyId AND ActualReturnDate IS NULL",
+        new { rto.OrderId, PhysicalCopyId = rto.PhysicalCassetteId });
+}
+
 
 }
 

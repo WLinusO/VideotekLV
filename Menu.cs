@@ -157,11 +157,40 @@ public static class Menu
 
     }
 
-    public static void ReturnMovie()
+   public static void ReturnMovie()
     {
-        
+    Console.Clear();
+    Console.WriteLine("---- Lämna tillbaka film ----");
 
+    while (true)
+    {
+        Console.WriteLine("0. Klar");
+        Console.WriteLine("Ange Kassett Streckkod: ");
+        string barcode = Console.ReadLine();
+        if (barcode == "0") return;
 
+        if (!barcode.Contains("VT-") || !SQL_Queries.BarcodeIsValid(barcode))
+        {
+            Console.WriteLine("Ogiltlig streckkod");
+            continue;
+        }
+
+        RentToOrder rental = SQL_Queries.GetActiveRentalFromBarcode(barcode);
+        if (rental == null)
+        {
+            Console.WriteLine("Den här kassetten är inte uthyrd");
+            continue;
+        }
+
+        SQL_Queries.ReturnRental(rental);
+
+        Movies film = SQL_Queries.GetMovieInfoFromBarcode(barcode);
+        Console.WriteLine($"'{film.Name}' har lämnats tillbaka");
+
+        int daysLate = DateOnly.FromDateTime(DateTime.Now).DayNumber - rental.ExpectedReturnDate.DayNumber;
+        if (daysLate > 0)
+            Console.WriteLine($"OBS: Filmen är {daysLate} dagar sen!");
+        }
     }
     public static void ShowLateMovies()
     { 
