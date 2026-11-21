@@ -32,6 +32,13 @@ public static class SQL_Queries
         return newId;
     }
 
+    public static List<Movies> GetAllMovies()
+    {
+        using var db = Database.Create();
+        var movies = db.Query<Movies>("SELECT * FROM Movies").ToList();
+        return movies;
+    }
+
 
     public static List<Customer> GetAllCustomers()
     {
@@ -98,15 +105,15 @@ public static class SQL_Queries
 
     public static int CreateOrderInDB(Order order)
     {
-    using var db = Database.Create();
+        using var db = Database.Create();
 
-    var newId = db.ExecuteScalar<int>(
-        "INSERT INTO `Order` (RentDate, ReturnByDate, TotalPrice, CustomerId) " +
-        "VALUES (@RentDate, @ReturnByDate, @TotalPrice, @CustomerId); " +
-        "SELECT LAST_INSERT_ID();",
-        new { order.RentDate, order.ReturnByDate, order.TotalPrice, order.CustomerId });
+        var newId = db.ExecuteScalar<int>(
+            "INSERT INTO `Order` (RentDate, ReturnByDate, TotalPrice, CustomerId) " +
+            "VALUES (@RentDate, @ReturnByDate, @TotalPrice, @CustomerId); " +
+            "SELECT LAST_INSERT_ID();",
+            new { order.RentDate, order.ReturnByDate, order.TotalPrice, order.CustomerId });
 
-    return newId;
+        return newId;
     }
 
     public static void CreateRentToOrderInDB(RentToOrder rto, Order order)
@@ -115,10 +122,44 @@ public static class SQL_Queries
 
 
         db.Execute(
-            "insert into RentToOrder(OrderId, PhysicalCopyId, ExpectedReturnDate, Price )"+
+            "insert into RentToOrder(OrderId, PhysicalCopyId, ExpectedReturnDate, Price )" +
             "values(@OrderId, @PhysicalCopyId, @ExpectedReturnDate, @Price)"
-            , new{OrderId = order.Id, PhysicalCopyId = rto.PhysicalCassetteId, ExpectedReturnDate = rto.ExpectedReturnDate, Price = rto.Price});
+            , new { OrderId = order.Id, PhysicalCopyId = rto.PhysicalCassetteId, ExpectedReturnDate = rto.ExpectedReturnDate, Price = rto.Price });
     }
+
+    public static Movies GetMovie(int movieId)
+    {
+        using var db = Database.Create();
+        return db.QueryFirstOrDefault<Movies>(
+            "SELECT * FROM Movies WHERE id = @Id", new { Id = movieId });
+    }
+
+    // Har någon kassett av filmen någonsin hyrts ut?
+    public static bool MovieHasRentals(int movieId)
+    {
+        using var db = Database.Create();
+        return db.ExecuteScalar<bool>(
+            "SELECT EXISTS (SELECT 1 FROM RentToOrder " +
+            "JOIN PhysicalCopy ON PhysicalCopy.Id = RentToOrder.PhysicalCopyId " +
+            "WHERE PhysicalCopy.MovieId = @MovieId)",
+            new { MovieId = movieId });
+    }
+
+    // Tar bort filmens kassetter och sedan filmen, allt eller inget
+    public static void DeleteMovie(int movieId)
+    {
+        using var db = Database.Create();
+        db.Open();
+        using var transaction = db.BeginTransaction();
+
+        db.Execute("DELETE FROM PhysicalCopy WHERE MovieId = @MovieId",
+            new { MovieId = movieId }, transaction);
+        db.Execute("DELETE FROM Movies WHERE id = @MovieId",
+            new { MovieId = movieId }, transaction);
+
+        transaction.Commit();
+    }
+
 
     public static List<LateMovie> GetLateMovies()
 {

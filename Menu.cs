@@ -24,13 +24,13 @@ public static class Menu
         while (input != "0")
         {
 
-           Console.Clear();
+            Console.Clear();
             bool IDwentThrough = false;
 
             //CHECKNING AV KUND ID
             while (IDwentThrough == false)
             {
-                
+
                 Console.WriteLine("0. Avbryt");
                 Console.WriteLine("Ange Kund ID: ");
                 try
@@ -58,7 +58,7 @@ public static class Menu
                 }
 
             }
-            
+
             input = "";
             string cassetteBarcode;
 
@@ -111,7 +111,7 @@ public static class Menu
                 }
 
             }
-            
+
             input = "";
             //VISAR TOTALA ORDERN
             while (input != "1")
@@ -135,19 +135,19 @@ public static class Menu
             input = "";
             while (input != "1")
             {
-                
+
                 Console.WriteLine("1. Konfirmera");
                 Console.WriteLine("0. Avbryt");
                 Console.WriteLine("Är du säker?: ");
                 input = Console.ReadLine();
 
-                if(input == "1")
+                if (input == "1")
                 {
                     oS.FinishOrder();
                     Console.WriteLine("Order färdig");
                     oS.PrintReceipt();
                 }
-                
+
 
             }
 
@@ -193,7 +193,7 @@ public static class Menu
         }
     }
     public static void ShowLateMovies()
-    { 
+    {
 
         DBCheck.ShowAllLateMovies();
 
@@ -228,12 +228,16 @@ public static class Menu
         int newId = SQL_Queries.AddCustomer(customer);
 
         Console.WriteLine($"Kunden {name} har lagts till med ID: {newId}");
-        
+
     }
     public static void ShowMovies()
     {
-        
 
+        List<Movies> movies = SQL_Queries.GetAllMovies();
+        foreach (var movie in movies)
+        {
+            Console.WriteLine($"{movie.Name} - {movie.ReleaseDate} - {movie.RentPrice} Kr");
+        }
 
     }
     public static void AddMovie()
@@ -241,5 +245,47 @@ public static class Menu
     public static void AddCassette()
     { }
     public static void RemoveMovie()
-    { }
+    {
+        Console.Clear();
+        Console.WriteLine("---- Ta bort film ----");
+
+        List<Movies> movies = SQL_Queries.GetAllMovies();
+        foreach (var m in movies)
+        {
+            Console.WriteLine($"{m.Id}. {m.Name} - {m.ReleaseDate}");
+        }
+
+        Console.WriteLine("0. Avbryt");
+        Console.WriteLine("Ange film ID: ");
+
+        if (!int.TryParse(Console.ReadLine(), out int movieId))
+        {
+            Console.WriteLine("Ogiltligt ID");
+            return;
+        }
+        if (movieId == 0) return;
+
+        Movies movie = SQL_Queries.GetMovie(movieId);
+        if (movie == null)
+        {
+            Console.WriteLine("Det finns ingen film med det ID:t");
+            return;
+        }
+
+        if (SQL_Queries.MovieHasRentals(movieId))
+        {
+            Console.WriteLine($"'{movie.Name}' har uthyrningshistorik och kan inte tas bort.");
+            return;
+        }
+
+        Console.WriteLine($"Är du säker på att du vill ta bort '{movie.Name}' och alla dess kassetter? (j/n)");
+        if (Console.ReadLine()?.Trim().ToLower() != "j")
+        {
+            Console.WriteLine("Avbrutet");
+            return;
+        }
+
+        SQL_Queries.DeleteMovie(movieId);
+        Console.WriteLine($"Filmen '{movie.Name}' har tagits bort");
+    }
 }
