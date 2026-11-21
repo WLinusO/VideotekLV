@@ -35,7 +35,7 @@ public static class SQL_Queries
     public static List<Movies> GetAllMovies()
     {
         using var db = Database.Create();
-        var movies = db.Query<Movies>("SELECT * FROM MOVIES").ToList();
+        var movies = db.Query<Movies>("SELECT * FROM Movies").ToList();
         return movies;
     }
 
