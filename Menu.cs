@@ -240,10 +240,7 @@ public static class Menu
         }
 
     }
-    public static void AddMovie()
-    { }
-    public static void AddCassette()
-    { }
+
     public static void RemoveMovie()
     {
         Console.Clear();

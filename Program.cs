@@ -8,9 +8,7 @@
     Console.WriteLine("4. Visa kunder");
     Console.WriteLine("5. Lägg till kund");
     Console.WriteLine("6. Visa filmer");
-    Console.WriteLine("7. Lägg till film");
-    Console.WriteLine("8. Lägg till kassett");
-    Console.WriteLine("9. Ta bort film");
+    Console.WriteLine("7. Ta bort film");
     Console.WriteLine("0. Avsluta");
 
     int choice = Menu.ReadNumber("Välj: ");
@@ -31,9 +29,7 @@
             case 4: Menu.ShowCustomers(); break;
             case 5: Menu.AddCustomer(); break;
             case 6: Menu.ShowMovies(); break;
-            case 7: Menu.AddMovie(); break;
-            case 8: Menu.AddCassette(); break;
-            case 9: Menu.RemoveMovie(); break;
+            case 7: Menu.RemoveMovie(); break;
             default: Console.WriteLine("Det valet finns inte."); break;
         }
     }
